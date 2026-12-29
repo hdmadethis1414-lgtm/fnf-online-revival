@@ -1,16 +1,16 @@
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
-const app = express();
+const { handlePoll } = require("./network/poll");
 
+const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 
-// Health check
+// Main server information
 app.get("/", (req, res) => {
   res.json({
     name: "FNF Online Revival",
@@ -19,7 +19,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Server health endpoint
+// Health check
 app.get("/health", (req, res) => {
   res.json({
     status: "healthy",
@@ -27,17 +27,10 @@ app.get("/health", (req, res) => {
   });
 });
 
-// Initial polling endpoint
-app.post("/poll", (req, res) => {
-  res.status(503).json({
-    error: "server_initializing",
-    message: "Multiplayer networking is not ready yet."
-  });
-});
+// V-Slice networking
+app.post("/poll", handlePoll);
 
 // Start server
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(
-    `FNF Online Revival running on port ${PORT}`
-  );
+  console.log(`FNF Online Revival running on port ${PORT}`);
 });
