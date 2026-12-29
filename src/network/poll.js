@@ -65,9 +65,7 @@ async function handlePoll(req, res) {
     }
 
     for (const message of messages) {
-      if (message.t === "bye") {
-        sessions.delete(session.sid);
-        return res.json({ msgs: [] });
+  await routeMessage(session, message);
       }
     }
 
