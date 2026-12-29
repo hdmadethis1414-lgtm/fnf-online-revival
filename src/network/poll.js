@@ -3,7 +3,7 @@ const { PROTOCOL_VERSION } = require("./protocol");
 const { verifyToken } = require("./auth");
 const { routeMessage } = require("./router");
 
-const sessions = new Map();
+const { sessions } = require("./sessions");
 
 async function handlePoll(req, res) {
   try {
