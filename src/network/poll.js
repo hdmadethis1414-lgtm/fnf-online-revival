@@ -1,6 +1,7 @@
 const { randomUUID } = require("crypto");
 const { PROTOCOL_VERSION } = require("./protocol");
 const { verifyToken } = require("./auth");
+const { routeMessage } = require("./router");
 
 const sessions = new Map();
 
