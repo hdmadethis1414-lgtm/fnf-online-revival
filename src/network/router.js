@@ -1,4 +1,4 @@
-const { sessions } = require("./poll");
+const { sessions } = require("./sessions");
 
 const handlers = new Map();
 
